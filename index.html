@@ -6,30 +6,18 @@
 <title>Anthony Low</title>
 <meta name="description" content="Anthony Low's corner of the internet.">
 <link rel="stylesheet" href="styles.css">
-<script>
-  /* Inline and up front: the body has to be held back before it paints, or
-     it flashes in ahead of the titles. The timer is a dead-man's switch in
-     case scramble.js never arrives. */
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('scrambling');
-    setTimeout(function () {
-      document.documentElement.classList.remove('scrambling');
-      document.documentElement.classList.add('booted');
-    }, 4000);
-  }
-</script>
 </head>
 <body>
 <div class="page">
   <main class="content">
-    <nav class="tabs reveal" style="--i:0" aria-label="Primary">
+    <nav class="tabs" aria-label="Primary">
       <ul class="tab-list">
-        <li><a href="index.html" aria-current="page" data-scramble>Anthony Low</a></li>
+        <li><a href="index.html" aria-current="page">Anthony Low</a></li>
       </ul>
 
-      <ul class="social reveal" style="--i:1">
+      <ul class="social">
         <li>
-          <a href="https://www.linkedin.com/in/alow16" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">[linkedin]</a>
+          <a href="https://www.linkedin.com/in/alow16" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">[li]</a>
         </li>
         <li>
           <a href="https://x.com/anthonylow_" target="_blank" rel="noopener noreferrer" aria-label="X">[x]</a>
@@ -41,13 +29,26 @@
     </nav>
 
     <div class="prose">
-      <p class="reveal" style="--i:1">
-        I study EE &amp; CS at Stanford with a focus on AI and robotics. I'm
-        broadly interested in the frontier of physical AI, and more particularly
-        how we can develop systems that enable robots to seamlessly perceive and
-        act on the world around them.
+      <p>
+        I'm a Stanford student studying EE &amp; CS from Irvine, California. As
+        AI capabilities exponentiate, I'm most curious to witness how robotics,
+        the domain of physical AI, will unfold over the next 12-18 months. I'm
+        particularly interested in the hardware/software systems that will be
+        created to enable AI to continually perceive and act on the world of
+        atoms.
       </p>
-      <p class="reveal" style="--i:2">
+      <p>
+        In my free time, I enjoy playing piano, listening to music, reading
+        literature, and watching film, especially stories that pose humanistic
+        &amp; philosophical (sometimes existential?) questions by making us
+        <em>feel</em> what we would otherwise ignore. Some of my current
+        favorites:
+        <a href="https://www.youtube.com/watch?v=cUyiIeEjgK4&amp;list=RDcUyiIeEjgK4&amp;start_radio=1" target="_blank" rel="noopener noreferrer">Sonetto 104 del Petrarca</a>,
+        <a href="https://www.imdb.com/title/tt0097165/" target="_blank" rel="noopener noreferrer">Dead Poets Society</a>,
+        <a href="https://www.goodreads.com/book/show/11762.White_Noise" target="_blank" rel="noopener noreferrer">White Noise</a>,
+        <a href="https://www.goodreads.com/book/show/4900.Heart_of_Darkness" target="_blank" rel="noopener noreferrer">Heart of Darkness</a>.
+      </p>
+      <p>
         In an earlier life, I won the
         <a href="https://events.vex.com/robot-competitions/vex-robotics-competition" target="_blank" rel="noopener noreferrer">VEX World Championship</a>,
         was named a
@@ -58,7 +59,5 @@
     </div>
   </main>
 </div>
-
-<script src="scramble.js"></script>
 </body>
 </html>

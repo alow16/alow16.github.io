@@ -11,7 +11,7 @@
 
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
 
-  --measure: 43rem;
+  --measure: 31.07rem; /* 43rem less 15%, twice */
 }
 
 * { box-sizing: border-box; }
@@ -77,7 +77,7 @@ h1 {
 
 .prose p {
   margin: 0;
-  font-size: 1rem;
+  font-size: calc(1rem - 2pt);
   line-height: 1.72;
   color: var(--ink);
 }
@@ -89,34 +89,28 @@ a {
   text-decoration: none;
 }
 
-/* Links carry no underline at rest — the accent blue is the signal, and the
-   rule sweeps in only on hover. */
-.prose a,
+/* Links read as plain black text at rest; the accent color and an underline
+   show up only on hover. */
 .post-title {
   color: var(--accent);
 }
 
-/* Weight is a title's job, not a link's — inline links stay at body weight
-   and lean on the accent color instead. */
+/* Weight is a title's job, not a link's — inline links stay at body weight. */
 .prose a,
 .post-title,
-.tab-list a {
+.social a {
   position: relative;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
-  transition: background-size 0.28s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
 }
 
 .prose a:hover,
 .post-title:hover,
-.tab-list a:hover {
-  background-size: 100% 1px;
-}
-
-.tab-list a:active {
+.social a:hover {
   color: var(--accent);
+  background-size: 100% 1px;
 }
 
 /* -------------------------------------------------------------------- nav */
@@ -144,15 +138,7 @@ a {
 
 .tab-list a {
   font-family: var(--serif);
-  font-size: 1.06rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-
-.tab-list a[aria-current="page"] {
-  color: var(--accent);
-  font-weight: 600;
-  background-size: 100% 1px;
+  font-size: 0.883rem; /* 1.06rem scaled 10/12, like the body text */
 }
 
 .social {
@@ -163,13 +149,7 @@ a {
 .social a {
   display: block;
   font-family: var(--serif);
-  font-size: 0.92rem;
-  color: var(--accent);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.social a:hover {
-  transform: translateY(-1px);
+  font-size: 0.767rem; /* 0.92rem scaled 10/12, like the body text */
 }
 
 /* ------------------------------------------------------------------ posts */
@@ -217,42 +197,4 @@ a {
   border-top: 1px solid var(--rule);
   font-size: 0.95rem;
   color: var(--ink-soft);
-}
-
-/* ------------------------------------------------------------ title boot */
-
-/* While the nav titles are still scrambling their letters, the nav is up but
-   everything else waits. Dropping .scrambling starts the reveal cascade, so
-   the body arrives the moment the last letter locks in. */
-.scrambling .reveal:not(.tabs) {
-  animation: none;
-}
-
-.scrambling .tabs,
-.booted .tabs {
-  opacity: 1;
-  transform: none;
-  animation: none;
-}
-
-/* --------------------------------------------------------------- reveal in */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(6px);
-  animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
-}
-
-@keyframes reveal {
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  .social a:hover { transform: none; }
 }
